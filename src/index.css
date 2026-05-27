@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:           #FAF8FF;
+  --bg2:          #F3EFFE;
+  --surface:      rgba(255,255,255,0.72);
+  --surface2:     rgba(255,255,255,0.45);
+  --border:       rgba(180,150,255,0.22);
+  --border2:      rgba(180,150,255,0.12);
+
+  --rose:         #E8739A;
+  --rose-light:   #F5B8CE;
+  --lavender:     #9B7FD4;
+  --lavender2:    #C4A8F5;
+  --periwinkle:   #7B9CF4;
+  --mint:         #7ECEC4;
+  --peach:        #F5A89A;
+
+  --grad1: linear-gradient(135deg, #E8D5FF 0%, #FFD6E8 50%, #D6E8FF 100%);
+  --grad2: linear-gradient(135deg, #C4A8F5 0%, #E8739A 100%);
+  --grad3: linear-gradient(135deg, #9B7FD4 0%, #7B9CF4 100%);
+
+  --text:         #1A0A2E;
+  --text2:        #5A4478;
+  --text3:        #9A87B8;
+
+  --font-display: 'DM Serif Display', serif;
+  --font-body:    'Plus Jakarta Sans', sans-serif;
+
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--lavender2); border-radius: 3px; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 96px 0; }
+
+.pill-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(155,127,212,0.12);
+  border: 1px solid rgba(155,127,212,0.25);
+  color: var(--lavender);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 5px 14px; border-radius: 20px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 400;
+  color: var(--text);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-size: 16px; color: var(--text2);
+  line-height: 1.75; max-width: 520px;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.btn-primary {
+  background: var(--grad2);
+  color: white; border: none;
+  padding: 13px 30px; border-radius: 50px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body);
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-decoration: none; display: inline-block;
+  box-shadow: 0 4px 20px rgba(232,115,154,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,115,154,0.45); }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--lavender); 
+  border: 1.5px solid var(--border);
+  padding: 12px 28px; border-radius: 50px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; font-family: var(--font-body);
+  transition: all 0.2s;
+  text-decoration: none; display: inline-block;
+  backdrop-filter: blur(8px);
+}
+.btn-ghost:hover { background: rgba(155,127,212,0.12); border-color: var(--lavender); transform: translateY(-2px); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes blob {
+  0%,100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 70%; }
+  50%      { border-radius: 40% 60% 30% 70% / 60% 40% 70% 50%; }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .hide-mobile { display: none !important; }
+}
